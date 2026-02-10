@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For Eiseley Canlapan 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            max-width: 540px;
+            animation: fadeIn 2s ease;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 25px;
+            background: #ff5e78;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ff2e55;
+            transform: scale(1.05);
+        }
+
+        .hidden-message {
+            display: none;
+            margin-top: 20px;
+            font-size: 1.05rem;
+            animation: pop 0.8s ease;
+            line-height: 1.7;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Hi Eiseley 💕</h1>
+        <p>
+            This little website is just for you,  
+            Eiseley Canlapan. I hope it makes you smile even a little today.
+        </p>
+
+        <button onclick="showMessage()">Click Me 💖</button>
+
+        <div class="hidden-message" id="message">
+            Hi bebe, I know lagi ko sinasabi na namiss kita and totoo yun.  
+            Right now, alam ko bumibili ka lang ng fries,  
+            pero I really miss you, hehehe.  
+
+            <br><br>
+
+            Alam mo naman na gagawin ko lahat para sa’yo.  
+            Ikaw yung babaeng nasa’yo na ang lahat,  
+            and I’m so thankful to have you, Eiseley.  
+
+            <br><br>
+
+            You inspire me in ways you don’t even realize.  
+            Your smile, your effort, and your heart  
+            make everything feel lighter and more meaningful.  
+
+            <br><br>
+
+            I’m really proud of you—of who you are and who you’re becoming.  
+            No matter how busy or tiring things get,  
+            I’ll always be here, cheering for you, choosing you, and caring for you.  
+
+            <br><br>
+
+            I’m so lucky to have you, Eiseley Canlapan. 💖
+        </div>
+    </div>
+
+    <script>
+        function showMessage() {
+            document.getElementById("message").style.display = "block";
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 400);
+    </script>
+
+</body>
+</html>
